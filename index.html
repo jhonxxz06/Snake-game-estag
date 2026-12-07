@@ -24,13 +24,20 @@
         canvas {
             background-color: green;
         }
+        h1 {
+            margin-bottom: 12px;
+            text-align: center;
+        }
     </style>
+    <h1>Pontos: 0</h1>
     <canvas width="400", height="400"></canvas>
     <script>
         const canvas = document.querySelector("canvas")
         const contexto = canvas.getContext('2d')
+        const pontuacaoElemento = document.querySelector("h1")
     
         const tamanhoGeral = 20
+        let pontuacao = 0
 
         const gerarNumeroAleatorio = (min, max) => {
         return Math.round(Math.random() * (max - min) + min)
@@ -64,7 +71,7 @@
             contexto.fillStyle = "#ddd"
             
             cobra.forEach((cobraValores, indice) => {
-                // Define cor da cabeça da
+                // Define cor da cabeça da cobra
                 if(indice == cobra.length - 1) {
                     contexto.fillStyle = '#FF0000'
                 }
@@ -106,6 +113,8 @@
 
             if(cobraCabeca.eixoX == fruta.eixoX && cobraCabeca.eixoY == fruta.eixoY) {
                 cobra.push(cobraCabeca)
+                pontuacao += 1
+                pontuacaoElemento.innerText = `Pontos: ${pontuacao}`
                 // gerarFrutas() --> não funciona, buscar a razão de isso não funcionar ( se possível criar uma função para excluir os itens de baixo e deixar mais limpo)
                 // garantir que não gere uma fruta em cima da cobra
 
