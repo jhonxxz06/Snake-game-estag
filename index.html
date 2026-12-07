@@ -28,15 +28,55 @@
             margin-bottom: 12px;
             text-align: center;
         }
+        .menu-fim-de-jogo {
+            position: absolute;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+        .fim-de-jogo {
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 3rem;
+        }
+        /* adicionar ainda o pontuação final */ 
+        .btn-jogar-novamente {
+            border: none;
+            border-radius: 100px;
+            padding: 10px 15px 10px 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+        }
     </style>
     <h1>Pontos: 0</h1>
+    <div class="menu-fim-de-jogo">
+        <span class="fim-de-jogo">Fim de Jogo</span>
+        <h1 class="pontuacao-final">Pontuação final: 0</h1>
+        <button class="btn-jogar-novamente"> Jogar de novo </button>
+    </div>
     <canvas width="400", height="400"></canvas>
     <script>
+
         const canvas = document.querySelector("canvas")
+
         const contexto = canvas.getContext('2d')
+
         const pontuacaoElemento = document.querySelector("h1")
-    
+
+        const menuFimJogo = document.querySelector(".menu-fim-de-jogo")
+
+        const menuFimPontuacaoFinal = document.querySelector(".pontuacao-final")
+
+        const botaoJogarDeNovo = document.querySelector(".btn-jogar-novamente")
+
         const tamanhoGeral = 20
+
         let pontuacao = 0
 
         const gerarNumeroAleatorio = (min, max) => {
@@ -44,6 +84,7 @@
         }
 
         const gerarPosicaoAleatoria = () => {
+
         const posicao = gerarNumeroAleatorio(0, canvas.width - tamanhoGeral)
         return Math.round(posicao / 20) * 20
         }
@@ -56,7 +97,7 @@
 
         let direcaoCobra
 
-        const cobra = [
+        let cobra = [
             {eixoX : 200, eixoY : 200}, // valores iniciais
             {eixoX : 220, eixoY : 200},
             {eixoX : 240, eixoY : 200} // cabeça 
@@ -71,7 +112,7 @@
             contexto.fillStyle = "#ddd"
             
             cobra.forEach((cobraValores, indice) => {
-                // Define cor da cabeça da cobra
+                // Define cor da cabeça da
                 if(indice == cobra.length - 1) {
                     contexto.fillStyle = '#FF0000'
                 }
@@ -101,9 +142,6 @@
             if(direcaoCobra == "cima") {
                 cobra.push({eixoX : cobraCabeca.eixoX, eixoY : cobraCabeca.eixoY - tamanhoGeral})
             }
-
-        
-
 
             cobra.shift() // remove o primeiro elemento (eixoX : 200, eixoY : 200) antes de qualquer coisa
         }
@@ -152,6 +190,8 @@
         }
         const fimDeJogo = () => {
             direcaoCobra = undefined
+            menuFimJogo.style.display = "flex"
+            menuFimPontuacaoFinal.innerText = `Pontuação final: ${pontuacao}`
         }
         const jogoEmLoop = () => {
             contexto.clearRect(0, 0, 400,400)
@@ -182,6 +222,16 @@
             if (evento.key === 'ArrowDown' && direcaoCobra != "cima") {
                 direcaoCobra = "baixo"
              }
+        })
+        botaoJogarDeNovo.addEventListener("click", () => {
+            pontuacao = 0
+            pontuacaoElemento.innerText = `Pontos: ${pontuacao}`
+            menuFimJogo.style.display = "none"
+            cobra = [
+            {eixoX : 200, eixoY : 200}, 
+            {eixoX : 220, eixoY : 200},
+            {eixoX : 240, eixoY : 200} 
+            ]
         })
     </script>
 </body>
