@@ -130,7 +130,7 @@
             if(direcaoCobra == "direita") {
                 cobra.push({eixoX : cobraCabeca.eixoX + tamanhoGeral, eixoY : cobraCabeca.eixoY})
             }
-
+            
             if(direcaoCobra == "esquerda") {
                 cobra.push({eixoX : cobraCabeca.eixoX - tamanhoGeral, eixoY : cobraCabeca.eixoY})
             }
@@ -209,12 +209,12 @@
         jogoEmLoop()
 
         document.addEventListener('keydown', (evento) => {
-             if (menuFimJogo.style.display == "flex") return
-
-             if (evento.key === 'ArrowLeft' && direcaoCobra != "direita") {
+            if (menuFimJogo.style.display == "flex") return
+            
+            if (evento.key === 'ArrowLeft' && direcaoCobra && direcaoCobra != "direita") {
                 direcaoCobra = "esquerda"
              }
-            if (evento.key === 'ArrowRight'&& direcaoCobra != "esquerda") {
+            if (evento.key === 'ArrowRight' && direcaoCobra != "esquerda") {
                 direcaoCobra =  "direita"
              }
             if (evento.key === 'ArrowUp' && direcaoCobra != "baixo") {
