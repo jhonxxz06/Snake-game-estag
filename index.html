@@ -209,6 +209,7 @@
         jogoEmLoop()
 
         document.addEventListener('keydown', (evento) => {
+             if (menuFimJogo.style.display == "flex") return
 
              if (evento.key === 'ArrowLeft' && direcaoCobra != "direita") {
                 direcaoCobra = "esquerda"
@@ -232,6 +233,7 @@
             {eixoX : 220, eixoY : 200},
             {eixoX : 240, eixoY : 200} 
             ]
+            direcaoCobra = undefined
         })
     </script>
 </body>
